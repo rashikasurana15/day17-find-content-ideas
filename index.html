@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 17 — ICP Pain Point Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    color: #f0f0f0;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 0 0 60px 0;
+  }
+
+  /* HEADER */
+  .header {
+    background: #0a0a0a;
+    border-bottom: 1px solid #2a2a2a;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-left {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: #f0f0f0;
+    letter-spacing: 0.02em;
+  }
+
+  .header-left span {
+    color: #ff4d8d;
+  }
+
+  .follow-btn {
+    background: #ff4d8d;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    padding: 8px 20px;
+    border-radius: 100px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+
+  .follow-btn:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    padding: 52px 24px 36px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .day-pill {
+    display: inline-block;
+    background: #1e1e1e;
+    border: 1px solid #2a2a2a;
+    color: #ff4d8d;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 5vw, 42px);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 span { color: #ff4d8d; }
+
+  .hero p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #a0a0a0;
+    max-width: 560px;
+  }
+
+  .hero p a {
+    color: #ff4d8d;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* SECTION */
+  .section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ff4d8d;
+    margin-bottom: 16px;
+    margin-top: 48px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #f0f0f0;
+  }
+
+  /* STEP 0 CARD */
+  .step0-card {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-left: 3px solid #ff4d8d;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .step0-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step0-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #c0c0c0;
+  }
+
+  .step0-text strong {
+    color: #f0f0f0;
+    font-weight: 500;
+  }
+
+  .step0-text a {
+    color: #ff4d8d;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* PAIN PHRASES */
+  .phrases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .phrase-pill {
+    background: #1e1e1e;
+    border: 1px solid #2a2a2a;
+    border-radius: 100px;
+    padding: 10px 18px;
+    font-size: 13px;
+    color: #c0c0c0;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .phrase-pill::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #ff4d8d;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* TOOLS */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .tool-card {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+
+  .tool-card:hover { border-color: #ff4d8d44; }
+
+  .tool-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: #f0f0f0;
+  }
+
+  .tool-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: #ff4d8d18;
+    color: #ff4d8d;
+    border: 1px solid #ff4d8d33;
+    white-space: nowrap;
+  }
+
+  .tool-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #888;
+    margin-bottom: 10px;
+  }
+
+  .tool-niche {
+    font-size: 12px;
+    color: #ff4d8d;
+    font-weight: 500;
+  }
+
+  .tool-niche span {
+    color: #666;
+    font-weight: 300;
+  }
+
+  /* SHEET */
+  .sheet-card {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+
+  .sheet-header {
+    background: #1e1e1e;
+    border-bottom: 1px solid #2a2a2a;
+    display: grid;
+    grid-template-columns: 1.5fr 2fr 2fr 1.5fr;
+    padding: 12px 20px;
+    gap: 12px;
+  }
+
+  .sheet-header span {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #666;
+  }
+
+  .sheet-row {
+    display: grid;
+    grid-template-columns: 1.5fr 2fr 2fr 1.5fr;
+    padding: 14px 20px;
+    gap: 12px;
+    border-bottom: 1px solid #1a1a1a;
+    align-items: start;
+  }
+
+  .sheet-row:last-child { border-bottom: none; }
+
+  .sheet-row span {
+    font-size: 13px;
+    color: #a0a0a0;
+    line-height: 1.5;
+  }
+
+  .sheet-row .source {
+    color: #ff4d8d;
+    font-weight: 500;
+    font-size: 12px;
+  }
+
+  .sheet-note {
+    padding: 14px 20px;
+    font-size: 12px;
+    color: #555;
+    border-top: 1px solid #1e1e1e;
+    font-style: italic;
+  }
+
+  /* POSTING SCHEDULE */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .schedule-card {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+
+  .schedule-count {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    color: #ff4d8d;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .schedule-type {
+    font-size: 13px;
+    color: #f0f0f0;
+    font-weight: 500;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .schedule-why {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  .schedule-total {
+    background: #ff4d8d12;
+    border: 1px solid #ff4d8d33;
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .schedule-total span {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #ff4d8d;
+  }
+
+  .schedule-total p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  /* FOOTER */
+  .footer {
+    max-width: 780px;
+    margin: 56px auto 0;
+    padding: 28px 24px;
+    border-top: 1px solid #1e1e1e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-text {
+    font-size: 13px;
+    color: #444;
+  }
+
+  .footer-text a {
+    color: #ff4d8d;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  @media (max-width: 600px) {
+    .sheet-header, .sheet-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .sheet-header span:nth-child(3),
+    .sheet-header span:nth-child(4),
+    .sheet-row span:nth-child(3),
+    .sheet-row span:nth-child(4) {
+      display: none;
+    }
+    .tools-grid { grid-template-columns: 1fr; }
+    .schedule-grid { grid-template-columns: 1fr 1fr; }
+    .header { padding: 14px 16px; }
+    .hero { padding: 36px 16px 24px; }
+    .section { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">follow <span>@raashikaaaaaa</span> for more</div>
+  <a href="https://instagram.com/raashikaaaaaa" target="_blank" class="follow-btn">follow →</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="day-pill">Day 17 — Marketing From Scratch</div>
+  <h1>research your audience's <span>pain points.</span></h1>
+  <p>
+    you know who your target audience is. now get inside their head.
+    find what they are struggling with, and build content that actually hits.
+    <br><br>
+    haven't done your ICP breakdown yet? <a href="#">watch day 16 first →</a>
+  </p>
+</div>
+
+<!-- WHAT TO FIND -->
+<div class="section">
+  <div class="section-label">step 01</div>
+  <div class="section-title">what you are looking for</div>
+
+  <div class="phrases-grid">
+    <div class="phrase-pill">what they are struggling with</div>
+    <div class="phrase-pill">what keeps them up at night</div>
+    <div class="phrase-pill">what they are venting about</div>
+    <div class="phrase-pill">what they keep coming back to</div>
+    <div class="phrase-pill">what they have tried and failed at</div>
+    <div class="phrase-pill">what they wish someone would tell them</div>
+    <div class="phrase-pill">what they are asking over and over</div>
+    <div class="phrase-pill">what their desired outcome looks like</div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="section-label">step 02</div>
+  <div class="section-title">where to find it</div>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">Reddit</div>
+        <div class="tool-badge">pain + rants</div>
+      </div>
+      <div class="tool-desc">search your niche. find posts with 100+ comments. people are unfiltered here — the real frustrations live in the threads.</div>
+      <div class="tool-niche">best for: <span>fitness, finance, mental health, relationships</span></div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">Facebook Groups</div>
+        <div class="tool-badge">raw questions</div>
+      </div>
+      <div class="tool-desc">join groups where your audience hangs out. people ask for help here more openly than anywhere else online.</div>
+      <div class="tool-niche">best for: <span>business, coaching, parenting, health</span></div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">Competitor Comments</div>
+        <div class="tool-badge">real-time reactions</div>
+      </div>
+      <div class="tool-desc">go to your competitor's best performing reels. read the comments. your audience is already reacting there in real time.</div>
+      <div class="tool-niche">best for: <span>every niche — do this first</span></div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">YouTube Comments</div>
+        <div class="tool-badge">deep frustrations</div>
+      </div>
+      <div class="tool-desc">long frustrated comments on big creator videos in your niche. the more specific the comment, the better the content idea.</div>
+      <div class="tool-niche">best for: <span>education, tech, self improvement</span></div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">Perplexity</div>
+        <div class="tool-badge">quick research</div>
+      </div>
+      <div class="tool-desc">ask it "what are the top pain points of [your niche]" — gives you a fast summary you can then go and verify manually.</div>
+      <div class="tool-niche">best for: <span>starting point for any niche</span></div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">Google Trends</div>
+        <div class="tool-badge">what's spiking</div>
+      </div>
+      <div class="tool-desc">see what topics in your niche are growing right now. riding a trending pain point = higher reach automatically.</div>
+      <div class="tool-niche">best for: <span>seasonal niches, trending topics</span></div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-top">
+        <div class="tool-name">Claude + ChatGPT</div>
+        <div class="tool-badge">organise it all</div>
+      </div>
+      <div class="tool-desc">dump everything you found and ask it to cluster by theme, rank by frequency, and suggest content angles. don't use it to find — use it to sort.</div>
+      <div class="tool-niche">best for: <span>making sense of messy research</span></div>
+    </div>
+  </div>
+
+  <!-- SHEET -->
+  <div class="section-label">step 03</div>
+  <div class="section-title">dump it all in a sheet</div>
+
+  <div class="sheet-card">
+    <div class="sheet-header">
+      <span>source</span>
+      <span>what they said</span>
+      <span>pain / desire</span>
+      <span>content angle</span>
+    </div>
+    <div class="sheet-row">
+      <span class="source">Reddit</span>
+      <span>"i've tried everything and nothing sticks"</span>
+      <span>consistency pain</span>
+      <span>why systems beat motivation</span>
+    </div>
+    <div class="sheet-row">
+      <span class="source">Competitor comments</span>
+      <span>"can you make one on how to get first clients"</span>
+      <span>beginner pain</span>
+      <span>first client playbook reel</span>
+    </div>
+    <div class="sheet-row">
+      <span class="source">Facebook Group</span>
+      <span>"i don't even know where to start with content"</span>
+      <span>overwhelm pain</span>
+      <span>simplest content system for beginners</span>
+    </div>
+    <div class="sheet-note">fill this with 20–30 real things your audience has said. your next month of content is already in there.</div>
+  </div>
+
+  <!-- POSTING SCHEDULE -->
+  <div class="section-label">step 04</div>
+  <div class="section-title">build your content calendar around it</div>
+
+  <div class="schedule-grid">
+    <div class="schedule-card">
+      <div class="schedule-count">3x</div>
+      <div class="schedule-type">pain point content</div>
+      <div class="schedule-why">highest reach. people share what calls them out.</div>
+    </div>
+    <div class="schedule-card">
+      <div class="schedule-count">2x</div>
+      <div class="schedule-type">question answering</div>
+      <div class="schedule-why">builds trust. people save answers.</div>
+    </div>
+    <div class="schedule-card">
+      <div class="schedule-count">1x</div>
+      <div class="schedule-type">desire content</div>
+      <div class="schedule-why">show the outcome. makes them follow.</div>
+    </div>
+    <div class="schedule-card">
+      <div class="schedule-count">1x</div>
+      <div class="schedule-type">relatable content</div>
+      <div class="schedule-why">high shares. pulls in cold audience.</div>
+    </div>
+  </div>
+
+  <div class="schedule-total">
+    <span>7 reels a week — one a day.</span>
+    <p>you are not guessing anymore. you are showing up in conversations your audience is already having.</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-text">built by <a href="https://instagram.com/raashikaaaaaa" target="_blank">@raashikaaaaaa</a></div>
+  <a href="https://instagram.com/raashikaaaaaa" target="_blank" class="follow-btn">follow →</a>
+</div>
+
+</body>
+</html>
